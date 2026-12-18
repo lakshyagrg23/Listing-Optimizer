@@ -1,0 +1,31 @@
+// Prisma schema for the listing optimizer.
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// The connection URL lives in prisma.config.ts (Prisma 7+).
+datasource db {
+  provider = "mysql"
+}
+
+// One row per optimization run: the scraped original listing and the AI output.
+model OptimizationRun {
+  id                   Int      @id @default(autoincrement())
+  asin                 String   @db.VarChar(10)
+  originalTitle        String   @db.Text
+  originalBullets      Json
+  originalDescription  String   @db.Text
+  optimizedTitle       String   @db.Text
+  optimizedBullets     Json
+  optimizedDescription String   @db.Text
+  suggestedKeywords    Json
+  model                String   @db.VarChar(50)
+  promptVersion        String   @db.VarChar(20)
+  createdAt            DateTime @default(now())
+
+  @@index([asin, createdAt])
+  @@map("optimization_runs")
+}
