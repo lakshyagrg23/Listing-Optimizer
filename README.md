@@ -10,6 +10,12 @@ Enter an Amazon **ASIN**, and the app fetches the live product page, extracts th
 | AI | Gemini (`@google/genai`), structured JSON output validated with Zod |
 | Scraping | axios + cheerio |
 
+**Live demo**
+- App: https://listing-optimizer-three.vercel.app (try ASIN `B09B8V1LZ3`)
+- API: https://listing-optimizer-api-8m5m.onrender.com/api/health
+
+Hosted on Vercel (frontend), Render free tier (backend, Singapore) and TiDB Cloud Starter (MySQL-compatible database). The free Render instance sleeps when idle, so the first request after a while can take ~50 s to wake up.
+
 ---
 
 ## Repository layout
